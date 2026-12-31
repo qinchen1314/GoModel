@@ -12,7 +12,7 @@ import {
   budgetAlertThresholdsInput,
   budgetCostBasis,
   budgetDeleteBody,
-  budgetInputUserPath,
+  budgetInputSubject,
   budgetScope,
   budgetSubject,
   syncBudgetScope,
@@ -172,13 +172,9 @@ class BudgetsStore {
     }
   }
 
-  // A user-path subject stays controlled with a leading slash; a label is
-  // taken verbatim, since labels are matched exactly.
+  // Only user paths have a leading slash; labels and provider names do not.
   setFormSubject(value) {
-    this.form.subject =
-      this.form.scope === "label"
-        ? String(value ?? "")
-        : budgetInputUserPath(value);
+    this.form.subject = budgetInputSubject(this.form.scope, value);
   }
 
   // syncScope clears the subject when the scope changes, so a user path is

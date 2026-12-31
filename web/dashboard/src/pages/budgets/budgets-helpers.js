@@ -224,6 +224,10 @@ export function budgetInputUserPath(value) {
   return "/" + body;
 }
 
+export function budgetInputSubject(scope, value) {
+  return scope === "user_path" ? budgetInputUserPath(value) : String(value ?? "");
+}
+
 export function normalizeBudgetListPayload(payload) {
   if (Array.isArray(payload)) {
     return payload;

@@ -14,6 +14,7 @@ import {
   budgetCostBasisOptions,
   budgetDeleteBody,
   budgetInputUserPath,
+  budgetInputSubject,
   budgetKey,
   budgetOverrideDialogMessage,
   budgetPeriodBarClass,
@@ -222,6 +223,25 @@ test("budgetInputUserPath keeps the form input controlled with a leading slash",
   assert.equal(budgetInputUserPath("team/alpha"), "/team/alpha");
   assert.equal(budgetInputUserPath("/platform/service"), "/platform/service");
   assert.equal(budgetInputUserPath(""), "/");
+});
+
+test("budget subject input only adds a leading slash for user paths", () => {
+  const form = { ...defaultBudgetForm(), scope: "provider", amount: "10" };
+
+  form.subject = budgetInputSubject(form.scope, " OpenAI-Prod ");
+  assert.equal(form.subject, " OpenAI-Prod ");
+  assert.equal(buildBudgetFormPayload(form).payload.subject, "openai-prod");
+
+  form.subject = budgetInputSubject(form.scope, "openai/gpt-4o");
+  assert.equal(buildBudgetFormPayload(form).payload, null);
+
+  form.subject = budgetInputSubject(form.scope, "");
+  assert.equal(form.subject, "");
+  assert.equal(buildBudgetFormPayload(form).error, "Provider name is required.");
+
+  assert.equal(budgetInputSubject("label", "Mobile-App-iOS"), "Mobile-App-iOS");
+  assert.equal(budgetInputSubject("user_path", "team/alpha"), "/team/alpha");
+  assert.equal(budgetInputSubject("user_path", ""), "/");
 });
 
 test("budgetAmountLabel uses the data placeholder for invalid amounts", () => {
