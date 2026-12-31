@@ -20,6 +20,7 @@ import {
   defaultMcpServerForm,
   deriveMcpServerSlug,
   filterMcpServers,
+  sortMcpServers,
   mcpDiscoveredTools,
   mcpOAuthOutcomeMessage,
   mcpOAuthRedirectURI,
@@ -68,6 +69,7 @@ class McpServersState {
   // flash store.
   error = $state("");
   filter = $state("");
+  sortBy = $state("enabled");
 
   formOpen = $state(false);
   formSubmitting = $state(false);
@@ -126,7 +128,7 @@ class McpServersState {
   // reopened cannot overwrite the current one.
   #toolCatalogSeq = 0;
 
-  filtered = $derived(filterMcpServers(this.servers, this.filter));
+  filtered = $derived(sortMcpServers(filterMcpServers(this.servers, this.filter), this.sortBy));
 
   #pollTimer = null;
   // stopPolling starts a new generation. A list request already in flight

@@ -98,6 +98,19 @@
           bind:value={mcpServers.filter}
         />
       </div>
+      <div class="table-toolbar-actions mcp-sort-control">
+        <label for="mcp-sort-by">{m.mcp_sort_by()}</label>
+        <select
+          id="mcp-sort-by"
+          class="usage-log-select mcp-sort-select"
+          aria-label={m.mcp_sort_label()}
+          bind:value={mcpServers.sortBy}
+        >
+          <option value="enabled">{m.mcp_column_enabled()}</option>
+          <option value="name">{m.mcp_name()}</option>
+          <option value="status">{m.mcp_column_status()}</option>
+        </select>
+      </div>
     </div>
   {/if}
 
@@ -124,3 +137,26 @@
     <p class="empty-state">{m.mcp_no_match()}</p>
   {/if}
 </div>
+
+<style>
+  .mcp-sort-control {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mcp-sort-control :global(label) {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .mcp-sort-select {
+    background-color: var(--bg-surface);
+    min-width: 132px;
+  }
+
+  .mcp-sort-select:hover {
+    background-color: var(--bg-surface-hover);
+  }
+</style>

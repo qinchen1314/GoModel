@@ -1,25 +1,28 @@
 // MCP servers overview-card helpers (only the small slice the overview card
 // needs). The card is hidden entirely when the feature is unavailable or no
-// servers are configured.
+// enabled servers are configured.
 
 import { mcpServerStatus } from "../mcp-servers/mcp-servers.js";
 import * as m from "../../lib/paraglide/messages.js";
 
 export { mcpServerStatus };
 
+function enabledServers(servers) {
+  return (servers || []).filter((server) => server && server.enabled !== false);
+}
+
 function mcpOverviewTotal(servers) {
-  return (servers || []).length;
+  return enabledServers(servers).length;
 }
 
 function mcpOverviewConnectedCount(servers) {
-  return (servers || []).filter((server) => mcpServerStatus(server) === "connected")
+  return enabledServers(servers).filter((server) => mcpServerStatus(server) === "connected")
     .length;
 }
 
 function mcpOverviewDegradedCount(servers) {
-  return (servers || []).filter(
-    (server) =>
-      server && server.enabled !== false && mcpServerStatus(server) === "degraded",
+  return enabledServers(servers).filter(
+    (server) => mcpServerStatus(server) === "degraded",
   ).length;
 }
 

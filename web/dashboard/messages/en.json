@@ -621,7 +621,7 @@
   "overview_automatic": "Automatic",
   "overview_last_error": "Last error: {error}",
   "overview_last_error_breaker_open": "{error} — circuit breaker open",
-  "overview_all_mcp_connected": "All MCP servers connected",
+  "overview_all_mcp_connected": "All enabled MCP servers connected",
   "overview_cache_share": "Share of input tokens over the selected period",
   "overview_no_usage": "No usage in the selected period yet",
   "overview_cache_regular": "Regular",
@@ -676,7 +676,7 @@
       }
     }
   ],
-  "overview_mcp_connected": "{connected} of {total} servers connected",
+  "overview_mcp_connected": "{connected} of {total} enabled servers connected",
   "overview_calendar_cost_year": "${total} in the last year",
   "overview_calendar_tokens_year": "{total} tokens in the last year",
   "overview_calendar_cost_on_date": "${total} on {date}",
@@ -1021,6 +1021,8 @@
   "mcp_loading": "Loading MCP servers...",
   "mcp_filter_placeholder": "Filter by name, slug, URL, transport, or status...",
   "mcp_filter_label": "Filter MCP servers by name, slug, URL, transport, or status",
+  "mcp_sort_by": "Sort by",
+  "mcp_sort_label": "Sort MCP servers by",
   "mcp_empty": "No MCP servers yet. Add one here, or declare servers in config.yaml under mcp.servers.",
   "mcp_no_match": "No MCP servers match your filter.",
   "mcp_connect_title": "Connect a client",

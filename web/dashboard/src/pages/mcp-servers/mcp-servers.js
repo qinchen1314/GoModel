@@ -188,6 +188,20 @@ export function filterMcpServers(servers, filter) {
   ]);
 }
 
+// Sort a copy so polling and filtering never mutate the server list.
+export function sortMcpServers(servers, sortBy = "enabled") {
+  return [...servers].sort((a, b) => {
+    const nameCompare = String(a.name || "").localeCompare(String(b.name || "")) ||
+      mcpServerSlug(a).localeCompare(mcpServerSlug(b));
+    if (sortBy === "name") return nameCompare;
+    const enabledCompare = Number(a.enabled === false) - Number(b.enabled === false);
+    if (sortBy === "status") {
+      return enabledCompare || mcpServerStatus(a).localeCompare(mcpServerStatus(b)) || nameCompare;
+    }
+    return enabledCompare || nameCompare;
+  });
+}
+
 // mcpServerFormFromServer prefills the editor form for an existing row.
 // Masked secret header values ("***") flow through unchanged so an untouched
 // save round-trips them and the backend preserves the stored secret.

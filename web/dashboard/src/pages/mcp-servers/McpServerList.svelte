@@ -48,7 +48,7 @@
     </thead>
     <tbody>
       {#each mcpServers.filtered as server (mcpServerSlug(server))}
-        <tr>
+        <tr class={{ "mcp-server-disabled": server.enabled === false }}>
           <td>
             <span class="font-size-md"><HighlightText text={server.name} needle={mcpServers.filter} /></span>
             {#if server.managed}
@@ -94,10 +94,9 @@
           </td>
           <td>
             <span
-              class={[
-                "auth-key-status-badge",
-                server.enabled ? "auth-key-status-active" : "auth-key-status-inactive",
-              ]}
+              class={server.enabled
+                ? "auth-key-status-badge auth-key-status-active"
+                : "request-log-status-badge status-unknown"}
               >{server.enabled ? m.common_enabled() : m.common_disabled()}</span
             >
           </td>
@@ -171,6 +170,10 @@
 </div>
 
 <style>
+  .mcp-server-disabled > td:first-child {
+    color: var(--text-muted);
+  }
+
   /* MCP servers: secondary line under a table cell (prompt/resource counts,
      inline last_error for degraded servers). */
   .mcp-server-sub-counts {

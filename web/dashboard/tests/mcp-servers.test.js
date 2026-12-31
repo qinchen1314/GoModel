@@ -13,6 +13,7 @@ import {
   defaultMcpServerForm,
   deriveMcpServerSlug,
   filterMcpServers,
+  sortMcpServers,
   mcpCatalogIsEmpty,
   mcpCatalogSections,
   mcpHeaderRowsToObject,
@@ -1088,4 +1089,28 @@ test("changing the server choice drops the previous choice's headers and token",
   assert.ok(choose, "chooseServerKind missing");
   assert.match(choose, /this\.formToken = "";/);
   assert.match(choose, /if \(this\.formKind !== previousKind\) \{\s*this\.form\.headers = \[\];/);
+});
+
+
+test("sort MCP servers by enabled, name, or status without mutating inputs", () => {
+  const servers = [
+    { name: "Zulu", slug: "zulu", enabled: true, status: "connected" },
+    { name: "Alpha", slug: "alpha", enabled: false, status: "connected" },
+    { name: "Bravo", slug: "bravo", enabled: true, status: "degraded" },
+    { name: "Charlie", slug: "charlie", status: "connecting" },
+  ];
+  const names = (rows) => rows.map((server) => server.name);
+  assert.deepEqual(names(sortMcpServers(servers)), ["Bravo", "Charlie", "Zulu", "Alpha"]);
+  assert.deepEqual(names(sortMcpServers(servers, "name")), ["Alpha", "Bravo", "Charlie", "Zulu"]);
+  assert.deepEqual(names(sortMcpServers(servers, "status")), ["Zulu", "Charlie", "Bravo", "Alpha"]);
+  assert.deepEqual(names(servers), ["Zulu", "Alpha", "Bravo", "Charlie"]);
+  assert.deepEqual(names(sortMcpServers(filterMcpServers(servers, "connected"), "enabled")), ["Zulu", "Alpha"]);
+});
+
+test("MCP server sorting breaks equal-name ties by slug", () => {
+  const servers = [
+    { name: "Same", slug: "second", enabled: true, status: "connected" },
+    { name: "Same", slug: "first", enabled: true, status: "connected" },
+  ];
+  assert.deepEqual(sortMcpServers(servers, "name").map((server) => server.slug), ["first", "second"]);
 });
